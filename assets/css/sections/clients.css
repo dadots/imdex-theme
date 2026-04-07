@@ -1,0 +1,82 @@
+.clients {
+    padding: 120px 60px;
+    text-align: center;
+}
+
+.clients h2 {
+    color: #ED5437;
+    font-size: 36px;
+    margin-bottom: 60px;
+}
+
+.client-slider .slick-slide {
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+}
+
+.client-slider img {
+    max-width: 140px;
+    opacity: 0.6;
+    transition: all 0.3s ease;
+}
+
+.client-slider img:hover {
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+.slick-prev {
+    left: 10px;
+}
+
+.slick-next {
+    right: 10px;
+}
+
+.slick-prev:before,
+.slick-next:before {
+    content: '';
+}
+
+.slick-prev,
+.slick-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 20;
+    width: 36px;
+    height: 36px;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease;
+}
+
+
+.slick-prev::after {
+    content: '';
+    border-top: 14px solid transparent;
+    border-bottom: 14px solid transparent;
+    border-right: 22px solid #ED5437;
+}
+
+.slick-next::after {
+    content: '';
+    border-top: 14px solid transparent;
+    border-bottom: 14px solid transparent;
+    border-left: 22px solid #ED5437;
+}
+
+.slick-prev:hover::after {
+    border-right-color: #ff6a4d;
+}
+
+.slick-next:hover::after {
+    border-left-color: #ff6a4d;
+}
+
+.slick-prev:hover,
+.slick-next:hover {
+    transform: translateY(-50%) scale(1.1);
+}

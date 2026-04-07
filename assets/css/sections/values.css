@@ -1,0 +1,137 @@
+/* ================= VALUE SECTION ================= */
+
+.value-section {
+    background: #f4f4f4;
+    padding: 100px 0;
+}
+
+.value-inner {
+    display: grid;
+    grid-template-columns: 580px 420px;
+    justify-content: space-between;
+    gap: 80px;
+    align-items: stretch;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* ================= LEFT ================= */
+
+.value-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.value-content h2 {
+    font-size: 48px;
+    font-weight: 700;
+    color: #f04e30;
+    margin-bottom: 20px;
+    line-height: 1.1;
+}
+
+.value-content p {
+    font-size: 18px;
+    line-height: 1.75;
+    color: #2c3e50;
+    margin-bottom: 16px;
+}
+
+.value-content strong {
+    color: #2a6fb0;
+    font-weight: 600;
+}
+
+/* ================= BUTTON ================= */
+
+.value-buttons {
+    margin-top: 24px;
+}
+
+.value-buttons .btn-primary {
+    background: #f04e30;
+    color: #fff;
+    padding: 14px 22px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.value-buttons .btn-secondary {
+    background: #0e3b4f;
+    color: #fff;
+    padding: 14px 22px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+/* ================= RIGHT (IMAGE) ================= */
+
+.value-steps {
+    /* display: flex; */
+    justify-content: flex-end;
+}
+
+.value-steps img {
+    width: 100%;
+    max-width: 340px;
+}
+
+/* ================= ANIMATION ================= */
+
+.value-content,
+.value-steps {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease;
+}
+
+.value-steps {
+    transition-delay: 0.2s;
+}
+
+.value.loaded .value-content,
+.value.loaded .value-steps {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+@media (max-width: 1024px) {
+    .value-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+    }
+
+    .value-steps {
+        justify-content: center;
+    }
+
+    .value-steps img {
+        max-width: 280px;
+    }
+}
+
+@media (max-width: 768px) {
+    .value-content h2 {
+        font-size: 36px;
+    }
+
+    .value-content p {
+        font-size: 16px;
+    }
+
+    .value-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .value-buttons a {
+        width: 100%;
+        text-align: center;
+    }
+}
