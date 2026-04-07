@@ -160,34 +160,49 @@ function imdex_recent_news_shortcode() {
     $query = new WP_Query(array(
         'post_type' => 'news',
         'posts_per_page' => 3,
+        'orderby' => 'date',
         'order' => 'DESC'
     ));
 
     ob_start();
 
     if ($query->have_posts()) {
-        echo '<div class="news-list">';
 
         while ($query->have_posts()) {
             $query->the_post();
+            ?>
 
-            echo '<div class="news-item">';
-            
-            if (has_post_thumbnail()) {
-                echo get_the_post_thumbnail(get_the_ID(), 'medium');
-            }
+            <div class="news-card">
 
-            echo '<h3>' . get_the_title() . '</h3>';
-            echo '<p>' . get_the_excerpt() . '</p>';
-            echo '</div>';
+                <div class="news-image">
+                    <?php if (has_post_thumbnail()) : ?>
+                        <?php the_post_thumbnail('medium'); ?>
+                    <?php else : ?>
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/news/news1.webp" alt="<?php the_title(); ?>">
+                    <?php endif; ?>
+                </div>
+
+                <div class="news-content">
+                    <h3><?php the_title(); ?></h3>
+                    <p><?php echo wp_trim_words(get_the_excerpt(), 20); ?></p>
+                </div>
+
+            </div>
+
+            <?php
         }
 
-        echo '</div>';
-    } else {
-        echo '<p>No news found</p>';
-    }
+        wp_reset_postdata();
 
-    wp_reset_postdata();
+    } else {
+        ?>
+
+        <div class="news-empty">
+            <p>No news available at the moment.</p>
+        </div>
+
+        <?php
+    }
 
     return ob_get_clean();
 }

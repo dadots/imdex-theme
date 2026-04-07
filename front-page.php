@@ -216,25 +216,7 @@
         <h2 class="news-title">The latest from IMDEX</h2>
 
         <div class="news-grid">
-
-            <div class="news-card">
-                <img src="<?= get_template_directory_uri(); ?>/assets/images/news/news1.webp" alt="">
-                <h3>Block 10 to be new vendor of REFLEX™ Crusher, Mill and Press</h3>
-                <p>IMDEX is happy to announce that we have entered an agreement with Block 10...</p>
-            </div>
-
-            <div class="news-card">
-                <img src="<?= get_template_directory_uri(); ?>/assets/images/news/news2.webp" alt="">
-                <h3>ACTx feature of IMDEX end-to-end solutions at PDAC</h3>
-                <p>Leading global-mining tech company IMDEX will use PDAC to feature its next-generation...</p>
-            </div>
-
-            <div class="news-card">
-                <img src="<?= get_template_directory_uri(); ?>/assets/images/news/news3.webp" alt="">
-                <h3>IMDEX in deep dive study to show value of ore body knowledge</h3>
-                <p>Leading global mining-tech company IMDEX is collaborating on a groundbreaking study...</p>
-            </div>
-
+            <?php echo do_shortcode('[recent_news]'); ?>
         </div>
 
         <div class="news-cta">
