@@ -1,29 +1,71 @@
 .clients {
-    padding: 120px 60px;
+    padding: 120px 20px;
     text-align: center;
+    background: #f7f7f7;
 }
 
 .clients h2 {
     color: #ED5437;
     font-size: 36px;
-    margin-bottom: 60px;
+    margin-bottom: 70px;
+    font-weight: 700;
 }
 
-.client-slider .slick-slide {
-    display: flex !important;
-    justify-content: center;
+.client-slider {
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+}
+
+.client-slider .slick-track {
+    display: flex;
     align-items: center;
+    will-change: transform;
 }
 
-.client-slider img {
-    max-width: 140px;
-    opacity: 0.6;
+.client-item {
+    height: 90px;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 20px;
+}
+
+.client-item img {
+    height: 40px;
+    width: auto;
+    max-width: 120px;
+    object-fit: contain;
+
+    opacity: 0.75;
+    filter: grayscale(100%);
     transition: all 0.3s ease;
 }
 
-.client-slider img:hover {
+.client-item img[alt*="BHP"],
+.client-item img[alt*="Cortex"] {
+    max-width: 140px;
+    max-height: 36px;
+}
+
+.client-item img[alt*="Minnovare"] {
+    max-height: 50px;
+}
+
+.client-item img:hover {
     opacity: 1;
-    transform: scale(1.05);
+    filter: grayscale(0%);
+    transform: scale(1.08);
+}
+
+.client-slider::before {
+    left: 0;
+    background: linear-gradient(to right, #f7f7f7 60%, transparent);
+}
+
+.client-slider::after {
+    right: 0;
+    background: linear-gradient(to left, #f7f7f7 60%, transparent);
 }
 
 .slick-prev {
@@ -39,6 +81,11 @@
     content: '';
 }
 
+.slick-prev::after,
+.slick-next::after {
+    border-width: 10px;
+}
+
 .slick-prev,
 .slick-next {
     position: absolute;
@@ -52,7 +99,6 @@
     justify-content: center;
     transition: background 0.3s ease;
 }
-
 
 .slick-prev::after {
     content: '';
@@ -79,4 +125,20 @@
 .slick-prev:hover,
 .slick-next:hover {
     transform: translateY(-50%) scale(1.1);
+}
+
+@media (max-width: 768px) {
+    .clients {
+        padding: 80px 20px;
+    }
+
+    .clients h2 {
+        font-size: 28px;
+        margin-bottom: 50px;
+    }
+
+    .client-item img {
+        height: 32px;
+        max-width: 100px;
+    }
 }

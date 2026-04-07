@@ -7,12 +7,12 @@
 
 .value-inner {
     display: grid;
-    grid-template-columns: 580px 420px;
-    justify-content: space-between;
-    gap: 80px;
-    align-items: stretch;
-    max-width: 1100px;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 100px;
+
+    max-width: 1200px;
     margin: 0 auto;
+    align-items: center;
 }
 
 /* ================= LEFT ================= */
@@ -24,20 +24,20 @@
 }
 
 .value-content h2 {
-    font-size: 48px;
+    font-size: clamp(36px, 4vw, 52px);
     font-weight: 700;
     color: #f04e30;
-    margin-bottom: 20px;
-    line-height: 1.1;
+    margin-bottom: 18px;
+    letter-spacing: -0.5px;
 }
 
 .value-content p {
-    font-size: 18px;
-    line-height: 1.75;
-    color: #2c3e50;
-    margin-bottom: 16px;
+    font-size: 17px;
+    line-height: 1.8;
+    color: #4a5a67;
+    margin-bottom: 14px;
+    max-width: 520px;
 }
-
 .value-content strong {
     color: #2a6fb0;
     font-weight: 600;
@@ -46,7 +46,10 @@
 /* ================= BUTTON ================= */
 
 .value-buttons {
-    margin-top: 24px;
+    margin-top: 28px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
 }
 
 .value-buttons .btn-primary {
@@ -70,13 +73,18 @@
 /* ================= RIGHT (IMAGE) ================= */
 
 .value-steps {
-    /* display: flex; */
     justify-content: flex-end;
 }
 
 .value-steps img {
     width: 100%;
-    max-width: 340px;
+    max-width: 360px;
+    border-radius: 8px;
+    transition: transform 0.4s ease;
+}
+
+.value-steps img:hover {
+    transform: translateY(-6px) scale(1.02);
 }
 
 /* ================= ANIMATION ================= */
@@ -84,12 +92,12 @@
 .value-content,
 .value-steps {
     opacity: 0;
-    transform: translateY(40px);
-    transition: all 0.8s ease;
+    transform: translateY(50px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
 }
 
 .value-steps {
-    transition-delay: 0.2s;
+    transition-delay: 0.25s;
 }
 
 .value.loaded .value-content,
@@ -97,7 +105,6 @@
     opacity: 1;
     transform: translateY(0);
 }
-
 
 @media (max-width: 1024px) {
     .value-inner {
@@ -116,22 +123,40 @@
 }
 
 @media (max-width: 768px) {
+
+    .value-inner {
+        grid-template-columns: 1fr;
+        gap: 48px;
+        text-align: left;
+    }
+
+    .value-content {
+        align-items: flex-start;
+    }
+
     .value-content h2 {
-        font-size: 36px;
+        font-size: 34px;
     }
 
     .value-content p {
-        font-size: 16px;
+        font-size: 15px;
     }
 
     .value-buttons {
-        display: flex;
         flex-direction: column;
-        gap: 12px;
+        width: 100%;
     }
 
     .value-buttons a {
         width: 100%;
         text-align: center;
+    }
+
+    .value-steps {
+        justify-content: center;
+    }
+
+    .value-steps img {
+        max-width: 260px;
     }
 }

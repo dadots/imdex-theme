@@ -12,6 +12,12 @@ body {
     scroll-behavior: smooth;
 }
 
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 #modal {
     position: fixed;
     top: 0;

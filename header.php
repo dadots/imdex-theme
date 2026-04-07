@@ -17,6 +17,7 @@
             <img src="<?= get_template_directory_uri(); ?>/assets/images/Imdex.svg" alt="IMDEX">
         </div>
 
+        <div class="nav-overlay"></div>
         <nav class="nav">
             <?php
                 wp_nav_menu(array(

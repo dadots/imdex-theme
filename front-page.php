@@ -85,10 +85,8 @@
 
     <div class="container">
 
-        <!-- SECTION TITLE -->
         <h2 class="showcase-title">ACTx kit</h2>
 
-        <!-- ITEM 1 -->
         <div class="showcase-row">
             <div class="showcase-image">
                 <img src="<?= get_template_directory_uri(); ?>/assets/images/products/downholeUnit.webp" alt="Downhole Unit">
@@ -103,7 +101,6 @@
             </div>
         </div>
 
-        <!-- ITEM 2 (REVERSE) -->
         <div class="showcase-row reverse">
             <div class="showcase-image">
                 <img src="<?= get_template_directory_uri(); ?>/assets/images/products/orientationJig.webp" alt="Orientation Jig">
@@ -117,7 +114,6 @@
             </div>
         </div>
 
-        <!-- ITEM 3 -->
         <div class="showcase-row">
             <div class="showcase-image">
                 <img src="<?= get_template_directory_uri(); ?>/assets/images/products/SURVEY-IQ.webp" alt="Survey IQ">
@@ -175,12 +171,41 @@
     <h2>Clients we've worked with</h2>
 
     <div class="client-slider">
-        <div><img src="<?= get_template_directory_uri(); ?>/assets/images/clients/BHP.webp" alt="BHP"></div>
-        <div><img src="<?= get_template_directory_uri(); ?>/assets/images/clients/RemoteEnergy.webp" alt="RemoteEnergy"></div>
-        <div><img src="<?= get_template_directory_uri(); ?>/assets/images/clients/Minnovare.webp" alt="Minnovare"></div>
-        <div><img src="<?= get_template_directory_uri(); ?>/assets/images/clients/SafeGauge.webp" alt="SafeGauge"></div>
-        <div><img src="<?= get_template_directory_uri(); ?>/assets/images/clients/Cortex.webp" alt="Cortex"></div>
-        <div><img src="<?= get_template_directory_uri(); ?>/assets/images/clients/Draslovka.webp" alt="Draslovka"></div>
+        <div class="client-slider">
+            <div class="client-item">
+                <img src="<?= get_template_directory_uri(); ?>/assets/images/clients/BHP.webp" alt="BHP">
+            </div>
+        </div>
+
+        <div class="client-slider">
+            <div class="client-item">
+                <img src="<?= get_template_directory_uri(); ?>/assets/images/clients/RemoteEnergy.webp" alt="RemoteEnergy">
+            </div>
+        </div>
+
+        <div class="client-slider">
+            <div class="client-item">
+                <img src="<?= get_template_directory_uri(); ?>/assets/images/clients/Minnovare.webp" alt="Minnovare">
+            </div>
+        </div>
+
+        <div class="client-slider">
+            <div class="client-item">
+                <img src="<?= get_template_directory_uri(); ?>/assets/images/clients/SafeGauge.webp" alt="SafeGauge">
+            </div>
+        </div>
+
+        <div class="client-slider">
+            <div class="client-item">
+                <img src="<?= get_template_directory_uri(); ?>/assets/images/clients/Cortex.webp" alt="Cortex">
+            </div>
+        </div>
+
+        <div class="client-slider">
+            <div class="client-item">
+                <img src="<?= get_template_directory_uri(); ?>/assets/images/clients/Draslovka.webp" alt="Draslovka">
+            </div>
+        </div>      
     </div>
 </section>
 

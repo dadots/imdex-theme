@@ -35,7 +35,6 @@ function imdex_enqueue_assets() {
         // 'typography' => '/assets/css/base/typography.css',
         'header' => '/assets/css/layout/header.css',
         'animations' => '/assets/css/components/animations.css',
-        // 'buttons' => '/assets/css/components/buttons.css',
         'hero' => '/assets/css/sections/hero.css',
         'features' => '/assets/css/sections/features.css',
         'products' => '/assets/css/sections/products.css',
@@ -74,6 +73,31 @@ function imdex_enqueue_assets() {
         filemtime(get_template_directory() . '/assets/js/main.js'),
         true
     );
+
+    /* ---------- CUSTOM JS FILES ---------- */
+    wp_enqueue_script(
+        'nav-js',
+        get_template_directory_uri() . '/assets/js/nav.js',
+        ['imdex-main-js'],
+        filemtime(get_template_directory() . '/assets/js/nav.js'),
+        true
+    );
+
+    wp_enqueue_script(
+        'animations-js',
+        get_template_directory_uri() . '/assets/js/animations.js',
+        ['imdex-main-js'],
+        filemtime(get_template_directory() . '/assets/js/animations.js'),
+        true
+    );
+
+    wp_enqueue_script(
+        'hero-js',
+        get_template_directory_uri() . '/assets/js/hero.js',
+        ['imdex-main-js'],
+        filemtime(get_template_directory() . '/assets/js/hero.js'),
+        true
+    );
 }
 add_action('wp_enqueue_scripts', 'imdex_enqueue_assets');
 
@@ -82,10 +106,18 @@ add_action('wp_enqueue_scripts', 'imdex_enqueue_assets');
 
 function imdex_add_defer($tag, $handle) {
 
-    $scripts_to_defer = ['imdex-main-js', 'slick-js'];
+    $scripts_to_defer = [
+        'imdex-main-js',
+        'slick-js',
+        'nav-js',
+        'animations-js',
+        'hero-js'
+    ];
 
     if (in_array($handle, $scripts_to_defer)) {
-        return str_replace(' src', ' defer src', $tag);
+        if (false === strpos($tag, 'defer')) {
+            $tag = str_replace('<script ', '<script defer ', $tag);
+        }
     }
 
     return $tag;
